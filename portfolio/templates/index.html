@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ username }} · Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-logo"><span class="prompt">~/</span><span id="nav-name">portfolio</span></div>
+    <ul class="nav-links">
+      <li><a href="#about" data-nav>about</a></li>
+      <li><a href="#build" data-nav>build</a></li>
+      <li><a href="#skills" data-nav>skills</a></li>
+      <li><a href="#github" data-nav>github</a></li>
+      <li><a href="#contact" data-nav>contact</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">loading...</span>
+    </div>
+  </nav>
+
+  <section class="hero" id="about">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <p class="hero-eyebrow"><span class="prompt">$</span> portfolio</p>
+        <h1 class="hero-name" id="hero-name">—</h1>
+        <p class="hero-role" id="hero-role">—</p>
+        <p class="hero-bio" id="hero-summary"></p>
+        <div class="hero-meta" id="hero-meta"></div>
+        <div class="hero-actions">
+          <a href="#build" class="btn btn-primary">See My Work</a>
+          <a id="github-link" href="#" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="avatar-wrapper">
+          <img id="hero-avatar" src="" alt="avatar" class="avatar" />
+          <div class="avatar-fallback" id="avatar-fallback">A</div>
+          <div class="avatar-ring"></div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-panel-title"><span class="prompt">~/</span> now</div>
+          <div class="hero-panel-list" id="hero-facts"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="story">
+    <div class="container">
+      <h2 class="section-title"><span class="prompt">$</span> About</h2>
+
+      <div class="overview-grid">
+        <article class="story-card fade-in">
+          <p class="eyebrow-line">A better picture than stats alone.</p>
+          <p class="story-copy" id="about-summary"></p>
+          <p class="story-note" id="about-availability"></p>
+        </article>
+
+        <article class="focus-card fade-in">
+          <h3 class="card-title">Current direction</h3>
+          <div class="focus-list" id="focus-list"></div>
+        </article>
+      </div>
+
+      <div class="strength-grid" id="strength-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="build">
+    <div class="container">
+      <h2 class="section-title"><span class="prompt">$</span> What I Build</h2>
+
+      <div class="view-switch" id="work-switch">
+        <button class="view-tab is-active" type="button" data-view="showcase">what i build</button>
+        <button class="view-tab" type="button" data-view="repos">github repos</button>
+      </div>
+
+      <div class="project-grid" id="build-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <p class="section-note" id="build-note"></p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <h2 class="section-title"><span class="prompt">$</span> Skills &amp; Growth</h2>
+
+      <div class="skills-layout">
+        <div class="skills-groups" id="skills-groups"></div>
+
+        <aside class="journey-card fade-in">
+          <h3 class="card-title">Journey</h3>
+          <div class="journey-timeline" id="journey-timeline"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="github">
+    <div class="container">
+      <h2 class="section-title"><span class="prompt">$</span> GitHub Snapshot</h2>
+      <p class="section-intro">Live repository data adds proof and recency, but it is only one part of the story.</p>
+      <div class="github-notice" id="github-notice"></div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-val" id="s-stars">—</div>
+          <div class="stat-label">total stars</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔀</div>
+          <div class="stat-val" id="s-forks">—</div>
+          <div class="stat-label">total forks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div class="stat-val" id="s-commits">—</div>
+          <div class="stat-label">commits (30d)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔁</div>
+          <div class="stat-val" id="s-prs">—</div>
+          <div class="stat-label">PRs opened</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🐞</div>
+          <div class="stat-val" id="s-issues">—</div>
+          <div class="stat-label">issues opened</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏢</div>
+          <div class="stat-val" id="s-orgs">—</div>
+          <div class="stat-label">organizations</div>
+        </div>
+      </div>
+
+      <div class="lang-section">
+        <h3 class="subsection-title">language breakdown</h3>
+        <div class="lang-bar-track" id="lang-bar"></div>
+        <div class="lang-legend" id="lang-legend"></div>
+      </div>
+
+      <div class="activity-section">
+        <h3 class="subsection-title">recent activity</h3>
+        <div class="activity-feed" id="activity-feed">
+          <div class="activity-skeleton"></div>
+          <div class="activity-skeleton"></div>
+          <div class="activity-skeleton"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="contact">
+    <div class="container contact-container">
+      <h2 class="section-title"><span class="prompt">$</span> Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <p id="contact-intro">Open to collaborations, freelance work, and interesting problems.</p>
+          <div class="service-pills" id="service-pills"></div>
+          <div class="contact-links" id="contact-links"></div>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <div class="field">
+            <label for="name">name</label>
+            <input type="text" id="name" placeholder="John Doe" />
+          </div>
+          <div class="field">
+            <label for="email">email</label>
+            <input type="email" id="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="message">message</label>
+            <textarea id="message" rows="5" placeholder="Hey, I would like to work with you on..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">send message</button>
+          <p class="form-note" id="form-note"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p><span class="prompt">~/</span><span id="footer-name">portfolio</span> · built with Flask, GitHub data, and a custom front end</p>
+    <p class="footer-small">© <span id="footer-year"></span> · <span id="footer-username"></span></p>
+  </footer>
+
+  <script id="portfolio-seed" type="application/json">{{ seed_data|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

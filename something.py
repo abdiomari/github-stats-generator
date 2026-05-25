@@ -2,9 +2,10 @@ import requests
 
 from collections import defaultdict
 from datetime import datetime, timedelta
+import os
 
 username = "abdiomari"
-
+githubAPIToken = os.environ.get("GITHUB_TOKEN")
 
 headers = {"Authorization": f"token {githubAPIToken}"}
 url = f"https://api.github.com/users/{username}"
@@ -64,20 +65,31 @@ for lang, bytes_count in top_languages:
     print(f"{lang}: {bytes_count // 1024} KB")
 
 
+# events_url = f"https://api.github.com/user/events"
+# events_response = requests.get(events_url, headers=headers)
+# events = events_response.json()
+# print(events_response.status_code)
+
+# recent_events = events[:5]
+
+# for event in recent_events:
+#     created_at = datetime.fromisoformat(event["created_at"].replace("Z", "+00:00"))
+#     event_type = event["type"]
+#     repo_name = event["repo"]["name"]
+
+#     print(f"{created_at}: {event_type} on {repo_name}")
+
 events_url = f"https://api.github.com/users/{username}/events"
 events_response = requests.get(events_url, headers=headers)
-events = events_response.json()
-print(events_response.status_code)
-
-recent_events = events[:5]
-
-for event in recent_events:
-    created_at = datetime.fromisoformat(event["created_at"].replace("Z", "+00:00"))
-    event_type = event["type"]
-    repo_name = event["repo"]["name"]
-
-    print(f"{created_at}: {event_type} on {repo_name}")
-
+if events_response.status_code == 200:
+    events = events_response.json()
+    if isinstance(events, list):
+        for event in events[:5]:
+            print(event["type"], event["repo"]["name"])
+    else:
+        print("Unexpected response format")
+else:
+    print(f"Error {events_response.status_code}: {events_response.text}")
 
 commits = 0
 pull_requests = 0
@@ -88,9 +100,7 @@ for event in events:
     payload = event.get("payload", {})
 
     if event_type == "PushEvent":
-        print("DEBUG PushEvent payload keys:", event["payload"].keys())
-        print("DEBUG commits list:", event["payload"].get("commits", []))
-        commits += len(payload.get("commits", []))
+        commits += payload.get("size", 0)
     elif event_type == "PullRequestEvent":
         if payload.get("action") == "opened":
             pull_requests += 1
@@ -125,3 +135,27 @@ last_4_weeks = sorted(weekly_data.keys())[-4:]
 for week in last_4_weeks:
     data = weekly_data[week]
     print(f"Week {week}: +{data['additions']} -{data['deletions']}")
+
+
+from datetime import datetime, timedelta, timezone
+
+since_date = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+total_commits = 0
+
+# Assuming you already have all_repos from earlier
+for repo in all_repos[:20]:  # Limit to avoid rate limits
+    commits_url = f"https://api.github.com/repos/{repo['full_name']}/commits"
+    params = {"since": since_date, "per_page": 100}
+    resp = requests.get(commits_url, headers=headers, params=params)
+
+    if resp.status_code == 200:
+        commits = resp.json()
+        total_commits += len(commits)
+
+        # Handle pagination if needed
+        while "next" in resp.links and len(commits) == 100:
+            resp = requests.get(resp.links["next"]["url"], headers=headers)
+            commits = resp.json()
+            total_commits += len(commits)
+
+print(f"Commits in last 30 days: {total_commits}")
