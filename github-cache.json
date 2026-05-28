@@ -1,0 +1,221 @@
+{
+  "abdiomari": {
+    "fetched_at": "2026-05-28T07:40:24.546860+00:00",
+    "data": {
+      "ok": true,
+      "github_ok": true,
+      "github_loading": false,
+      "github_error": "",
+      "profile": {
+        "name": "Abdi Omari",
+        "username": "abdiomari",
+        "avatar_url": "https://avatars.githubusercontent.com/u/74247785?v=4",
+        "bio": "Changing the world, one code block at a time ",
+        "location": "Nairobi, Kenya",
+        "blog": "https://abdiomari.github.io/GithubPortfolio/",
+        "twitter": "AbdiOmari3",
+        "github_url": "https://github.com/abdiomari",
+        "account_created": "2020-11-10",
+        "public_repos": 35,
+        "followers": 15,
+        "following": 17
+      },
+      "stats": {
+        "total_stars": 3,
+        "total_forks": 1,
+        "commits_last_30_days": 21,
+        "prs_opened": 0,
+        "issues_opened": 0,
+        "organizations": []
+      },
+      "languages": [
+        {
+          "name": "Python",
+          "kb": 34307,
+          "pct": 92.0
+        },
+        {
+          "name": "HTML",
+          "kb": 874,
+          "pct": 2.3
+        },
+        {
+          "name": "JavaScript",
+          "kb": 725,
+          "pct": 1.9
+        },
+        {
+          "name": "SCSS",
+          "kb": 442,
+          "pct": 1.2
+        },
+        {
+          "name": "C",
+          "kb": 352,
+          "pct": 0.9
+        },
+        {
+          "name": "CSS",
+          "kb": 279,
+          "pct": 0.7
+        },
+        {
+          "name": "Jupyter Notebook",
+          "kb": 172,
+          "pct": 0.5
+        },
+        {
+          "name": "Cython",
+          "kb": 120,
+          "pct": 0.3
+        }
+      ],
+      "projects": [
+        {
+          "name": "Docker-Stuff-start",
+          "description": "Beginning of my docker learning. This project serves as a starting point for learning Docker and containerization. It demonstrates a collection of Docker projects with increasing difficulty and complex integratons",
+          "language": "Python",
+          "stars": 1,
+          "forks": 0,
+          "url": "https://github.com/abdiomari/Docker-Stuff-start",
+          "updated_at": "2026-04-21",
+          "topics": [
+            "docker",
+            "python"
+          ]
+        },
+        {
+          "name": "Login_page",
+          "description": "A simple log in and sign up page created from scratch",
+          "language": "HTML",
+          "stars": 1,
+          "forks": 0,
+          "url": "https://github.com/abdiomari/Login_page",
+          "updated_at": "2026-04-21",
+          "topics": []
+        },
+        {
+          "name": "Inventory_management",
+          "description": "No description provided.",
+          "language": "Python",
+          "stars": 1,
+          "forks": 0,
+          "url": "https://github.com/abdiomari/Inventory_management",
+          "updated_at": "2026-03-08",
+          "topics": []
+        },
+        {
+          "name": "Data-Engineering",
+          "description": "This repository contains a collection of projects developed during the Lux Dev 6-month bootcamp, focusing on data engineering. The projects showcase various data manipulation, analysis, and visualization techniques using popular libraries and tools Data Analysis and Engineering ecosystem.",
+          "language": "Jupyter Notebook",
+          "stars": 0,
+          "forks": 0,
+          "url": "https://github.com/abdiomari/Data-Engineering",
+          "updated_at": "2026-05-26",
+          "topics": [
+            "airflow",
+            "apache-spark",
+            "linux"
+          ]
+        },
+        {
+          "name": "SAAS",
+          "description": "No description provided.",
+          "language": "HTML",
+          "stars": 0,
+          "forks": 0,
+          "url": "https://github.com/abdiomari/SAAS",
+          "updated_at": "2026-05-14",
+          "topics": []
+        },
+        {
+          "name": "github-stats-generator",
+          "description": "No description provided.",
+          "language": "Python",
+          "stars": 0,
+          "forks": 0,
+          "url": "https://github.com/abdiomari/github-stats-generator",
+          "updated_at": "2026-05-13",
+          "topics": []
+        }
+      ],
+      "activity": [
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/Data-Engineering",
+          "date": "2026-05-26T10:20:44Z"
+        },
+        {
+          "type": "MemberEvent",
+          "repo": "lux-cohort7/python-capstone-project",
+          "date": "2026-05-26T07:22:21Z"
+        },
+        {
+          "type": "CreateEvent",
+          "repo": "abdiomari/github-stats-generator",
+          "date": "2026-05-25T19:22:24Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/Data-Engineering",
+          "date": "2026-05-25T06:31:25Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/Data-Engineering",
+          "date": "2026-05-20T10:28:46Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/Data-Engineering",
+          "date": "2026-05-19T16:01:15Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/SAAS",
+          "date": "2026-05-14T19:08:18Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/Data-Engineering",
+          "date": "2026-05-14T07:57:06Z"
+        },
+        {
+          "type": "CreateEvent",
+          "repo": "abdiomari/github-stats-generator",
+          "date": "2026-05-13T12:58:40Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/SAAS",
+          "date": "2026-05-11T10:53:18Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/SAAS",
+          "date": "2026-05-09T09:13:44Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/SAAS",
+          "date": "2026-05-09T07:02:04Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/SAAS",
+          "date": "2026-05-06T15:05:36Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/SAAS",
+          "date": "2026-05-06T13:50:23Z"
+        },
+        {
+          "type": "PushEvent",
+          "repo": "abdiomari/SAAS",
+          "date": "2026-05-06T13:19:36Z"
+        }
+      ]
+    }
+  }
+}

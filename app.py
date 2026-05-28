@@ -6,10 +6,17 @@ from pathlib import Path
 
 import requests
 from flask import Flask, jsonify, render_template
+from helpers import read_cache_file, write_cache_file
+from threading import Thread
+
+refreshing_github_cache = set()
+
 
 BASE_DIR = Path(__file__).resolve().parent
 ENV_PATH = BASE_DIR / ".env"
-CACHE_TTL_SECONDS = int(os.environ.get("GITHUB_CACHE_TTL", "600"))
+CACHE_PATH = BASE_DIR / "github-cache.json"
+CACHE_TTL_SECONDS = int(os.environ.get("GITHUB_CACHE_TTL", "21600"))
+STALE_CACHE_TTL_SECONDS = int(os.environ.get("GITHUB_STALE_CACHE_TTL", "86400"))
 ERROR_CACHE_TTL_SECONDS = 60
 
 
@@ -340,17 +347,61 @@ def fetch_github_stats(username):
 
 def get_cached_github_snapshot(username):
     now = datetime.now(timezone.utc)
-    cache_entry = github_snapshot_cache.get(username)
-    if cache_entry and cache_entry["expires_at"] > now:
-        return deepcopy(cache_entry["data"])
+
+    memory_entry = github_snapshot_cache.get(username)
+    if memory_entry and memory_entry["expires_at"] > now:
+        return deepcopy(memory_entry["data"])
+
+    file_entry = read_cache_file(username)
+
+    if file_entry and file_entry["age_seconds"] <= CACHE_TTL_SECONDS:
+        data = file_entry["data"]
+        github_snapshot_cache[username] = {
+            "expires_at": now + timedelta(seconds=CACHE_TTL_SECONDS),
+            "data": deepcopy(data),
+        }
+        return deepcopy(data)
+
+    if file_entry and file_entry["age_seconds"] <= STALE_CACHE_TTL_SECONDS:
+        refresh_cache_async(username)
+        stale_data = deepcopy(file_entry["data"])
+        stale_data["github_stale"] = True
+        return stale_data
 
     github_data = fetch_github_stats(username)
+
+    if github_data.get("ok"):
+        write_cache_file(username, github_data)
+
     ttl = CACHE_TTL_SECONDS if github_data.get("ok") else ERROR_CACHE_TTL_SECONDS
     github_snapshot_cache[username] = {
         "expires_at": now + timedelta(seconds=ttl),
         "data": deepcopy(github_data),
     }
+
     return github_data
+
+
+def refresh_cache_async(username):
+    if username in refreshing_github_cache:
+        return
+
+    refreshing_github_cache.add(username)
+
+    def refresh():
+        try:
+            data = fetch_github_stats(username)
+            if data.get("ok"):
+                write_cache_file(username, data)
+                github_snapshot_cache[username] = {
+                    "expires_at": datetime.now(timezone.utc)
+                    + timedelta(seconds=CACHE_TTL_SECONDS),
+                    "data": deepcopy(data),
+                }
+        finally:
+            refreshing_github_cache.discard(username)
+
+    Thread(target=refresh, daemon=True).start()
 
 
 def build_portfolio_payload(username):
@@ -382,8 +433,13 @@ def index():
 def github_api():
     return jsonify(build_portfolio_payload(USERNAME))
 
-
 if __name__ == "__main__":
     debug_mode = os.environ.get("FLASK_DEBUG", "").lower() in {"1", "true", "yes", "on"}
     port = int(os.environ.get("PORT", "5000"))
-    app.run(debug=debug_mode, port=port, use_reloader=False, load_dotenv=False)
+    app.run(
+        host="0.0.0.0",
+        debug=debug_mode,
+        port=port,
+        use_reloader=False,
+        load_dotenv=False,
+    )
